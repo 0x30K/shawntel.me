@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IT'S ME, SHAWNTEL! // Owner Console</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #faf8fc;
+        --panel: #ffffff;
+        --soft: #f3eff8;
+        --ink: #262728;
+        --ink-dim: #585858;
+        --border: rgba(38, 39, 40, 0.14);
+        --accent: #279cf5;
+        --gold: #c5a059;
+        --danger: #d1495b;
+        --ok: #2e8b57;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'IBM Plex Mono', monospace;
+        min-height: 100vh;
+        padding: 32px 20px 80px;
+      }
+      a { color: inherit; text-decoration: none; }
+      .shell { max-width: 1040px; margin: 0 auto; }
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 36px;
+      }
+      .brand { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 22px; }
+      .brand span { font-style: italic; font-weight: 400; color: var(--ink-dim); margin-left: 8px; font-size: 18px; }
+      .btn {
+        padding: 10px 18px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--panel);
+        color: var(--ink);
+        font: inherit;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .btn:hover { border-color: var(--accent); color: var(--accent); }
+      .btn--primary { background: var(--ink); color: #ffffff; border-color: var(--ink); font-weight: 500; }
+      .btn--primary:hover { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+      .btn--danger { border-color: rgba(209, 73, 91, 0.4); color: var(--danger); }
+      .login-wrap {
+        max-width: 420px;
+        margin: 80px auto;
+        padding: 34px;
+        border-radius: 16px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        box-shadow: 0 12px 34px rgba(38, 39, 40, 0.06);
+      }
+      .login-title {
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        font-size: 34px;
+        margin-bottom: 8px;
+      }
+      .muted { font-size: 12px; color: var(--ink-dim); line-height: 1.6; margin-bottom: 22px; }
+      .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+      .field label { font-size: 10px; letter-spacing: 0.18em; color: var(--accent); text-transform: uppercase; }
+      .field input, .field textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--ink);
+        font: inherit;
+        font-size: 12px;
+      }
+      .field textarea { min-height: 74px; resize: vertical; }
+      .section-box {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 24px;
+        margin-bottom: 28px;
+        box-shadow: 0 8px 24px rgba(38, 39, 40, 0.04);
+      }
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .section-head h2 {
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        font-size: 28px;
+        font-weight: 500;
+      }
+      .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+      .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+      .item-card {
+        padding: 16px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        margin-bottom: 14px;
+      }
+      .item-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        color: var(--gold);
+      }
+      .status-msg { font-size: 12px; margin-top: 12px; min-height: 18px; }
+      .status-msg.ok { color: var(--ok); }
+      .status-msg.err { color: var(--danger); }
+      .hidden { display: none !important; }
+      .bar-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+      .toggle-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+      .toggle-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 16px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        cursor: pointer;
+        font-size: 12px;
+      }
+      .toggle-item input {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--accent);
+        cursor: pointer;
+      }
+      .cover-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .cover-thumb {
+        width: 40px;
+        height: 40px;
+        border-radius: 6px;
+        object-fit: cover;
+        border: 1px solid var(--border);
+        background: var(--soft);
+        flex-shrink: 0;
+      }
+      .btn--sm { padding: 9px 13px; font-size: 10px; white-space: nowrap; }
+      .crop-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        background: rgba(38, 39, 40, 0.55);
+        backdrop-filter: blur(10px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .crop-panel {
+        width: 100%;
+        max-width: 440px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        align-items: center;
+      }
+      .crop-canvas {
+        max-width: 100%;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        cursor: grab;
+        touch-action: none;
+        background: var(--soft);
+      }
+      .crop-canvas:active { cursor: grabbing; }
+      .crop-zoom-row {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 11px;
+        color: var(--ink-dim);
+      }
+      .crop-zoom-row input { flex: 1; accent-color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="header">
+        <a href="/" class="brand">It's Me, Shawntel! <span>Owner Console</span></a>
+        <div class="bar-actions">
+          <a href="/" class="btn">← VIEW SITE</a>
+          <button id="btn-logout" class="btn hidden">LOG OUT</button>
+        </div>
+      </header>
+
+      <!-- Login Gate (No Sign Up) -->
+      <section id="login-view" class="login-wrap">
+        <h1 class="login-title">Owner Access</h1>
+        <p class="muted">Authorized login only. Sign in with your Supabase owner account to manage Shawntel's music catalog, bio, sections, and social links.</p>
+        <form id="login-form">
+          <div class="field">
+            <label for="admin-email">Email</label>
+            <input id="admin-email" type="email" value="olifedigital@gmail.com" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="admin-password">Password</label>
+            <input id="admin-password" type="password" autocomplete="current-password" required />
+          </div>
+          <button type="submit" class="btn btn--primary" style="width: 100%; margin-top: 8px;">
+            SIGN IN
+          </button>
+          <p id="login-status" class="status-msg err"></p>
+        </form>
+      </section>
+
+      <!-- Authenticated Editor -->
+      <main id="editor-view" class="hidden">
+        <div class="section-box">
+          <div class="section-head">
+            <h2>Visible Page Sections</h2>
+          </div>
+          <div id="sections-editor" class="toggle-grid"></div>
+        </div>
+
+        <div class="section-box">
+          <div class="section-head">
+            <h2>Artist Profile &amp; Portrait</h2>
+          </div>
+          <div id="profile-editor"></div>
+        </div>
+
+        <div class="section-box">
+          <div class="section-head">
+            <h2>Social &amp; Platform Links</h2>
+            <button id="btn-add-social" class="btn">+ ADD LINK</button>
+          </div>
+          <div id="socials-editor"></div>
+        </div>
+
+        <div class="section-box">
+          <div class="section-head">
+            <h2>Music Catalog</h2>
+            <button id="btn-add-release" class="btn">+ ADD RELEASE</button>
+          </div>
+          <div id="releases-editor"></div>
+        </div>
+
+        <div class="bar-actions" style="justify-content: flex-end;">
+          <span id="save-status" class="status-msg" style="margin: 0 12px 0 0;"></span>
+          <button id="btn-save" class="btn btn--primary">SAVE &amp; PUBLISH CHANGES</button>
+        </div>
+      </main>
+    </div>
+
+    <!-- Image Crop & Zoom Modal -->
+    <div id="crop-modal" class="crop-modal hidden">
+      <div class="crop-panel">
+        <h2 id="crop-title" style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 26px; font-weight: 500;">Crop &amp; Zoom</h2>
+        <p class="muted" style="margin: 0; text-align: center;">Drag image to position, use slider to zoom.</p>
+        <canvas id="crop-canvas" class="crop-canvas"></canvas>
+        <div class="crop-zoom-row">
+          <span>ZOOM</span>
+          <input id="crop-zoom" type="range" min="1" max="3" step="0.02" value="1" />
+        </div>
+        <div class="bar-actions" style="width: 100%; justify-content: flex-end;">
+          <button type="button" id="crop-cancel" class="btn">CANCEL</button>
+          <button type="button" id="crop-apply" class="btn btn--primary">CROP &amp; UPLOAD</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/admin.js"></script>
+  </body>
+</html>

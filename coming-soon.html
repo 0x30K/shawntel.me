@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coming Soon - shawntel black</title>
+    
+    <!-- Redirect check -->
+    <script>
+        (function() {
+            var isComingSoonStr = localStorage.getItem('shawntel_coming_soon');
+            var isComingSoon = isComingSoonStr === null ? true : (isComingSoonStr === 'true');
+            var isAdmin = sessionStorage.getItem('shawntel_admin_logged_in') === 'true';
+            if (!isComingSoon || isAdmin) {
+                window.location.replace('index.html');
+            }
+        })();
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* CSS Reset / Base */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, html { width: 100%; height: 100%; background: #000; overflow: hidden; font-family: 'Outfit', sans-serif; }
+        
+        /* Slideshow */
+        .slideshow-container {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+            background-size: cover;
+            background-position: center;
+            background-image: var(--bg-desktop);
+        }
+        
+        .slide.active { opacity: 1; }
+        
+        /* Vignette */
+        .vignette {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, transparent 50%, rgba(0,0,0,0.85) 100%);
+            z-index: 2;
+            pointer-events: none;
+        }
+        
+        /* Particles Canvas */
+        #particles-canvas {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 3;
+            pointer-events: none;
+            mix-blend-mode: screen;
+        }
+        
+        /* Typography Content */
+        .content-container {
+            position: absolute;
+            bottom: 8%; left: 0; width: 100%;
+            z-index: 4;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+        }
+        
+        .cs-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.6);
+        }
+        
+        .cs-subtitle {
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            color: rgba(255, 255, 255, 0.85);
+            text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+        }
+        
+        .cs-socials {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        
+        .social-link {
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s ease, transform 0.3s ease;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .social-link i {
+            font-size: 1.1rem;
+        }
+        
+        .social-link:hover {
+            color: #c988e3; /* Accent color from shawntel.me */
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .slide { background-image: var(--bg-mobile); }
+            .cs-title { font-size: 2.2rem; }
+            .cs-subtitle { font-size: 0.9rem; letter-spacing: 2px; }
+            .cs-socials { gap: 16px; flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Slideshow -->
+    <div class="slideshow-container" id="slideshow">
+        <div class="slide" style="--bg-desktop: url('assets/placeholder1-widescreen.jpg'); --bg-mobile: url('assets/placeholder1-vertical.jpg');"></div>
+        <div class="slide" style="--bg-desktop: url('assets/placeholder2-widescreen.jpg'); --bg-mobile: url('assets/placeholder2-vertical.jpg');"></div>
+        <div class="slide" style="--bg-desktop: url('assets/placeholder3-widescreen.jpg'); --bg-mobile: url('assets/placeholder3-vertical.jpg');"></div>
+        <div class="slide" style="--bg-desktop: url('assets/placeholder4-widescreen.jpg'); --bg-mobile: url('assets/placeholder4-vertical.jpg');"></div>
+        <div class="slide" style="--bg-desktop: url('assets/placeholder5-widescreen.jpg'); --bg-mobile: url('assets/placeholder5-vertical.jpg');"></div>
+        <div class="slide" style="--bg-desktop: url('assets/placeholder6-widescreen.jpg'); --bg-mobile: url('assets/placeholder6-vertical.jpg');"></div>
+        <div class="slide" style="--bg-desktop: url('assets/placeholder7-widescreen.jpg'); --bg-mobile: url('assets/placeholder7-vertical.jpg');"></div>
+        <div class="slide" style="--bg-desktop: url('assets/placeholder8-widescreen.jpg'); --bg-mobile: url('assets/placeholder8-vertical.jpg');"></div>
+        <div class="slide" style="--bg-desktop: url('assets/placeholder9-widescreen.jpg'); --bg-mobile: url('assets/placeholder9-vertical.jpg');"></div>
+        <div class="slide" style="--bg-desktop: url('assets/placeholder10-widescreen.jpg'); --bg-mobile: url('assets/placeholder10-vertical.jpg');"></div>
+    </div>
+    
+    <!-- Vignette Overlay -->
+    <div class="vignette"></div>
+    
+    <!-- Particles -->
+    <canvas id="particles-canvas"></canvas>
+    
+    <!-- Content -->
+    <div class="content-container">
+        <h1 class="cs-title">shawntel black</h1>
+        <p class="cs-subtitle">2026 NAM Oklahoma Jr. Teen</p>
+        
+        <div class="cs-socials">
+            <a href="https://www.instagram.com/itsmeshawntel" target="_blank" rel="noopener" class="social-link">
+                <i class="fa-brands fa-instagram"></i> @itsmeshawntel
+            </a>
+            <a href="https://www.youtube.com/@itsmeshawntel" target="_blank" rel="noopener" class="social-link">
+                <i class="fa-brands fa-youtube"></i> @itsmeshawntel
+            </a>
+            <a href="https://www.instagram.com/thenamokjrteen" target="_blank" rel="noopener" class="social-link">
+                <i class="fa-brands fa-instagram"></i> @thenamokjrteen
+            </a>
+        </div>
+    </div>
+
+    <!-- Logic -->
+    <script>
+        // 1. Slideshow Crossfade
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+        
+        // Fade in first image from black shortly after page load
+        setTimeout(() => {
+            if (slides.length > 0) {
+                slides[currentSlide].classList.add('active');
+            }
+        }, 100);
+        
+        setInterval(() => {
+            if (slides.length > 0) {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }
+        }, 5000); // 5 seconds per slide
+        
+        // 2. Particle System (ported from MoetGoddess)
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+        
+        let mouse = { x: -1000, y: -1000 };
+        
+        const handleMouseMove = (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        };
+        
+        const handleTouchMove = (e) => {
+            if (e.touches.length > 0) {
+                mouse.x = e.touches[0].clientX;
+                mouse.y = e.touches[0].clientY;
+            }
+        };
+        
+        window.addEventListener('mousemove', handleMouseMove);
+        window.addEventListener('touchmove', handleTouchMove);
+        window.addEventListener('touchstart', handleTouchMove);
+        
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+        
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.size = Math.random() * 1 + 0.5; // 0.5px to 1.5px
+                this.speedX = (Math.random() - 0.5) * 0.25; 
+                this.speedY = -Math.random() * 0.5 - 0.1; // Float upwards
+                
+                // MoetGoddess colors: hue 280 to 360 (purple -> fuchsia -> pink -> red)
+                const hue = Math.floor(Math.random() * 80) + 280; 
+                const lightness = Math.floor(Math.random() * 20) + 60;
+                this.color = `hsl(${hue}, 100%, ${lightness}%)`;
+                this.opacity = Math.random() * 0.5 + 0.3;
+            }
+            
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                
+                // Forcefield effect from mouse
+                const dx = mouse.x - this.x;
+                const dy = mouse.y - this.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                const maxDistance = 150; 
+                
+                if (distance < maxDistance) {
+                    const forceDirectionX = dx / distance;
+                    const forceDirectionY = dy / distance;
+                    const force = (maxDistance - distance) / maxDistance;
+                    this.x -= forceDirectionX * force * 5;
+                    this.y -= forceDirectionY * force * 5;
+                }
+                
+                // Reset if it goes off screen
+                if (this.y < -10) {
+                    this.y = height + 10;
+                    this.x = Math.random() * width;
+                }
+                if (this.x < -10) this.x = width + 10;
+                if (this.x > width + 10) this.x = -10;
+            }
+            
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+                
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.opacity;
+                ctx.fill();
+                
+                ctx.shadowBlur = 0;
+                ctx.globalAlpha = 1;
+            }
+        }
+        
+        const particlesArray = [];
+        const numberOfParticles = Math.floor((width * height) / 20000); // Same density
+        
+        for (let i = 0; i < numberOfParticles; i++) {
+            particlesArray.push(new Particle());
+        }
+        
+        const animate = () => {
+            ctx.clearRect(0, 0, width, height);
+            
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            
+            requestAnimationFrame(animate);
+        };
+        
+        animate();
+    </script>
+</body>
+</html>

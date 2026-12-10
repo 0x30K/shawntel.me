@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - It's Me Shawntel!</title>
+    
+    <!-- Coming Soon Mode Check -->
+    <script>
+        (function() {
+            var isComingSoonStr = localStorage.getItem('shawntel_coming_soon');
+            var isComingSoon = isComingSoonStr === null ? true : (isComingSoonStr === 'true');
+            var isAdmin = sessionStorage.getItem('shawntel_admin_logged_in') === 'true';
+            if (isComingSoon && !isAdmin) {
+                window.location.replace('coming-soon.html');
+            }
+        })();
+    </script>
+    <!-- Meta Descriptions for SEO -->
+    <meta name="description" content="Read the professional training and performance resume of Shawntel. Pageant titleholder, theater actress, singer, and dancer. Available for bookings.">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph for Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Resume - It's Me Shawntel!">
+    <meta property="og:description" content="Discover Shawntel's acting training, competitive dance credentials, and pageant title honors.">
+    <meta property="og:url" content="https://www.shawntel.me/resume.html">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://www.shawntel.me/wp-content/uploads/2023/08/cropped-Shawntel-fav-32x32.png" sizes="32x32">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    
+    <!-- Theme CSS stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="guidelines-page">
+
+    <!-- Background Gridlines (Matches main site signature design) -->
+    <div class="background-lines" aria-hidden="true">
+        <div class="line-col"></div>
+        <div class="line-col"></div>
+        <div class="line-col"></div>
+        <div class="line-col"></div>
+        <div class="line-col"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="site-header scrolled" id="site-header">
+        <div class="header-container">
+            <!-- Brand Logo matching her site style -->
+            <a href="index.html" class="brand-logo" id="logo-link">
+                <span class="logo-accent">It's Me</span> Shawntel!
+            </a>
+            
+            <!-- Mobile Menu Toggle Button -->
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Navigation Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <nav class="navbar" id="navbar">
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+                    <li><a href="resume.html" class="nav-link active">Resume</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact Me</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main style="padding-top: 40px;">
+        <!-- Page Title Header -->
+        <section class="guidelines-hero-section" style="padding-bottom: 20px;">
+            <div class="hero-bg-sparkles" aria-hidden="true"></div>
+            <div class="container text-center">
+                <div class="guidelines-hero-content">
+                    <div class="hero-badge animate-fade-in">
+                        <i class="fa-solid fa-crown gold-sparkle-icon"></i> Professional Credentials
+                    </div>
+                    <h1 class="hero-title animate-slide-up">
+                        MY <span class="accent-text-gold">RESUME</span>
+                    </h1>
+                    <p class="guidelines-hero-subtitle animate-slide-up delay-1">
+                        A summary of my theatrical training, pageant honors, and performance experience.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resume Content Section -->
+        <section class="section-padding" style="padding-top: 40px;">
+            <div class="container">
+                <div class="resume-section-grid">
+                    
+                    <!-- Left Sidebar (Profile and Quick Facts) -->
+                    <aside class="resume-sidebar scroll-reveal">
+                        <div class="profile-card">
+                            <div class="profile-avatar-frame">
+                                <img src="assets/shawntel-avatar.jpg" alt="Shawntel Avatar" onerror="this.src='https://www.shawntel.me/wp-content/uploads/2023/08/cropped-Shawntel-fav-192x192.png';">
+                            </div>
+                            <h3>Shawntel Black</h3>
+                            <p>Pageant Queen &amp; Artist</p>
+                        </div>
+                        
+                        <ul class="resume-info-list">
+                            <li>
+                                <span>Current Title</span>
+                                <span>NAM OK Jr. Pre-Teen</span>
+                            </li>
+                            <li>
+                                <span>Location</span>
+                                <span>Oklahoma, USA</span>
+                            </li>
+                            <li>
+                                <span>Languages</span>
+                                <span>English</span>
+                            </li>
+                            <li>
+                                <span>Primary Focus</span>
+                                <span>Acting / Music / Dance</span>
+                            </li>
+                            <li>
+                                <span>Business Email</span>
+                                <span>info@shawntel.me</span>
+                            </li>
+                        </ul>
+                        
+                        <div style="margin-top: 30px; text-align: center;">
+                            <a href="assets/shawntel-resume.pdf" target="_blank" class="btn btn-primary" style="width: 100%; box-shadow: 0 4px 12px var(--color-gold-glow);">
+                                <i class="fa-solid fa-file-pdf"></i> Download PDF Resume
+                            </a>
+                        </div>
+                    </aside>
+                    
+                    <!-- Right Content (Timeline and Skills) -->
+                    <div class="resume-main-content">
+                        
+                        <!-- Pageantry Section -->
+                        <div class="scroll-reveal" style="margin-bottom: 50px;">
+                            <h3 style="font-size: 1.8rem; margin-bottom: 24px; font-family: var(--font-heading); border-bottom: 2px solid var(--color-line-divider); padding-bottom: 10px;">
+                                <i class="fa-solid fa-crown text-accent" style="margin-right: 10px;"></i>Pageantry &amp; Title Honors
+                            </h3>
+                            
+                            <div class="resume-timeline">
+                                <!-- Experience 1 -->
+                                <div class="resume-timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-header">
+                                        <span class="timeline-date">2024 - Present</span>
+                                        <span class="timeline-company">National American Miss</span>
+                                    </div>
+                                    <h4 class="timeline-title">NAM Oklahoma Junior Pre-Teen Titleholder</h4>
+                                    <p class="timeline-desc">Representing the state of Oklahoma at NAM national events. Engaged in public speaking, state community service initiatives, and brand promotions representing youth leadership.</p>
+                                </div>
+                                
+                                <!-- Experience 2 -->
+                                <div class="resume-timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-header">
+                                        <span class="timeline-date">2020 - 2023</span>
+                                        <span class="timeline-company">NAM State Competitions</span>
+                                    </div>
+                                    <h4 class="timeline-title">Top Placements &amp; Optional Trophies</h4>
+                                    <p class="timeline-desc">Earned multiple top-tier state placements across optional categories including Talent (Singing/Dance), Personal Introduction, Fun Fit, and Photogenic categories.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Training & Experience Section -->
+                        <div class="scroll-reveal" style="margin-bottom: 50px;">
+                            <h3 style="font-size: 1.8rem; margin-bottom: 24px; font-family: var(--font-heading); border-bottom: 2px solid var(--color-line-divider); padding-bottom: 10px;">
+                                <i class="fa-solid fa-masks-theater text-accent" style="margin-right: 10px;"></i>Acting &amp; Vocal Training
+                            </h3>
+                            
+                            <div class="resume-timeline">
+                                <!-- Experience 3 -->
+                                <div class="resume-timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-header">
+                                        <span class="timeline-date">2022 - Present</span>
+                                        <span class="timeline-company">Drama and Stage Academy</span>
+                                    </div>
+                                    <h4 class="timeline-title">Theatrical Play Production Training</h4>
+                                    <p class="timeline-desc">Acquired formal screen and theater acting training. Memorized lead dialogues, practiced blocking, projection, script interpretation, and performed in local seasonal musical drama displays.</p>
+                                </div>
+                                
+                                <!-- Experience 4 -->
+                                <div class="resume-timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-header">
+                                        <span class="timeline-date">2021 - 2024</span>
+                                        <span class="timeline-company">Vocal Academy Workshops</span>
+                                    </div>
+                                    <h4 class="timeline-title">Music Theory &amp; Classical Vocal Training</h4>
+                                    <p class="timeline-desc">Trained in voice control, vocal warm-ups, breath support, pitch accuracy, and range expansion. Performed pop and classical vocal showcases in regional talent camps.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Special Skills & Talents Grid -->
+                        <div class="scroll-reveal">
+                            <h3 style="font-size: 1.8rem; margin-bottom: 24px; font-family: var(--font-heading); border-bottom: 2px solid var(--color-line-divider); padding-bottom: 10px;">
+                                <i class="fa-solid fa-wand-magic-sparkles text-accent" style="margin-right: 10px;"></i>Special Talents &amp; Skills
+                            </h3>
+                            <p style="font-size: 0.95rem; color: var(--color-gray-text); margin-bottom: 20px;">A display of active disciplines practiced across pageants and theater productions:</p>
+                            
+                            <div class="resume-skills-grid">
+                                <!-- Skill 1 -->
+                                <div class="skill-pill-card">
+                                    <i class="fa-solid fa-microphone skill-icon"></i>
+                                    <span>Vocal Performance (Solo Singing)</span>
+                                </div>
+                                <!-- Skill 2 -->
+                                <div class="skill-pill-card">
+                                    <i class="fa-solid fa-person-walking-arrow-right skill-icon"></i>
+                                    <span>Stage Walk &amp; Runway Posture</span>
+                                </div>
+                                <!-- Skill 3 -->
+                                <div class="skill-pill-card">
+                                    <i class="fa-solid fa-video skill-icon"></i>
+                                    <span>Commercial &amp; Stage Acting</span>
+                                </div>
+                                <!-- Skill 4 -->
+                                <div class="skill-pill-card">
+                                    <i class="fa-solid fa-palette skill-icon"></i>
+                                    <span>Artistic Painting &amp; Drawing</span>
+                                </div>
+                                <!-- Skill 5 -->
+                                <div class="skill-pill-card">
+                                    <i class="fa-solid fa-music skill-icon"></i>
+                                    <span>Jazz &amp; Musical Dance</span>
+                                </div>
+                                <!-- Skill 6 -->
+                                <div class="skill-pill-card">
+                                    <i class="fa-solid fa-comments skill-icon"></i>
+                                    <span>Public Speaking &amp; Interpersonal Intro</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Site Footer -->
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <div class="footer-left">
+                <p class="contact-email">
+                    E: <a href="mailto:info@shawntel.me" id="email-link">info@shawntel.me</a>
+                </p>
+                <p class="copyright">
+                    Copyright 2026 – <a href="https://www.olife.digital" target="_blank" rel="noopener" class="olife-link">OLIFE DIGITAL</a> | <a href="https://crown.shawntel.me" class="olife-link" target="_blank" rel="noopener">The Crown Experience</a>
+                </p>
+            </div>
+            <div class="footer-right">
+                <span class="social-label">Follow Me</span>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/itsmeshawntel" target="_blank" rel="noopener" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://www.facebook.com/itsmeshawntel" target="_blank" rel="noopener" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@itsmeshawntel" target="_blank" rel="noopener" aria-label="YouTube">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Core Javascript Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

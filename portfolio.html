@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - It's Me Shawntel!</title>
+    
+    <!-- Coming Soon Mode Check -->
+    <script>
+        (function() {
+            var isComingSoonStr = localStorage.getItem('shawntel_coming_soon');
+            var isComingSoon = isComingSoonStr === null ? true : (isComingSoonStr === 'true');
+            var isAdmin = sessionStorage.getItem('shawntel_admin_logged_in') === 'true';
+            if (isComingSoon && !isAdmin) {
+                window.location.replace('coming-soon.html');
+            }
+        })();
+    </script>
+    <!-- Meta Descriptions for SEO -->
+    <meta name="description" content="Explore Shawntel's multidisciplinary portfolio. Displays acting captures, pageant stages, singing showcases, competitive dances, and creative art paintings.">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph for Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Portfolio - It's Me Shawntel!">
+    <meta property="og:description" content="View Shawntel's latest theatrical roles, crowning achievements, musical performances, and art galleries.">
+    <meta property="og:url" content="https://www.shawntel.me/portfolio.html">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://www.shawntel.me/wp-content/uploads/2023/08/cropped-Shawntel-fav-32x32.png" sizes="32x32">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    
+    <!-- Theme CSS stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        /* Admin Interface Styles inside Portfolio */
+        .admin-bar {
+            display: none;
+            background-color: var(--color-charcoal);
+            color: var(--color-bg-white);
+            padding: 12px 24px;
+            border-bottom: 2px solid var(--color-gold-start);
+            position: fixed;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        
+        .site-header.scrolled + main .admin-bar {
+            top: 70px;
+        }
+        
+        .admin-bar-content {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        .admin-status {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: var(--color-gold-start);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .admin-status .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #00d084;
+            box-shadow: 0 0 8px #00d084;
+        }
+        
+        .admin-actions {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .btn-admin {
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition-quick);
+            border: none;
+            font-family: var(--font-body);
+        }
+        
+        .btn-admin-add {
+            background-color: var(--color-accent);
+            color: var(--color-bg-white);
+        }
+        
+        .btn-admin-add:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px var(--color-glow);
+        }
+        
+        .btn-admin-logout {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-admin-logout:hover {
+            background-color: rgba(207, 46, 46, 0.2);
+            color: #ff6e6e;
+            border-color: #ff6e6e;
+        }
+        
+        /* Portfolio card status badges */
+        .card-status-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            z-index: 3;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+        
+        .badge-active {
+            background-color: rgba(0, 208, 132, 0.15);
+            color: #00b070;
+            border: 1px solid rgba(0, 208, 132, 0.3);
+        }
+        
+        .badge-inactive {
+            background-color: rgba(88, 88, 88, 0.15);
+            color: #585858;
+            border: 1px solid rgba(88, 88, 88, 0.3);
+        }
+        
+        /* Admin card controls overlay */
+        .card-admin-controls {
+            display: flex;
+            gap: 8px;
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px dashed var(--color-line-divider);
+        }
+        
+        .btn-card-control {
+            flex: 1;
+            padding: 6px 0;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-body);
+            transition: var(--transition-quick);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        
+        .btn-card-toggle {
+            background-color: var(--color-bg-lavender-tint);
+            color: var(--color-charcoal);
+            border: 1px solid var(--color-line-divider);
+        }
+        
+        .btn-card-toggle:hover {
+            border-color: var(--color-accent);
+            color: var(--color-accent);
+        }
+        
+        .btn-card-edit {
+            background-color: rgba(197, 160, 89, 0.12);
+            color: #9c7b39;
+            border: 1px solid rgba(197, 160, 89, 0.25);
+        }
+        
+        .btn-card-edit:hover {
+            background-color: rgba(197, 160, 89, 0.25);
+        }
+        
+        .btn-card-delete {
+            background-color: rgba(207, 46, 46, 0.08);
+            color: #cf2e2e;
+            border: 1px solid rgba(207, 46, 46, 0.18);
+        }
+        
+        .btn-card-delete:hover {
+            background-color: rgba(207, 46, 46, 0.18);
+        }
+        
+        /* Interactive Add/Edit Modal overlay styling */
+        .admin-modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(38, 39, 40, 0.45);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        
+        .admin-modal-card {
+            background-color: var(--color-bg-white);
+            border: 1px solid var(--color-line-divider);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 500px;
+            padding: 40px 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            position: relative;
+            animation: slideUp 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--color-line-divider);
+            padding-bottom: 14px;
+        }
+        
+        .modal-header h3 {
+            font-size: 1.45rem;
+            font-weight: 700;
+        }
+        
+        .btn-modal-close {
+            background: transparent;
+            border: none;
+            font-size: 1.25rem;
+            color: var(--color-gray-text);
+            cursor: pointer;
+            transition: var(--transition-quick);
+        }
+        
+        .btn-modal-close:hover {
+            color: var(--color-charcoal);
+        }
+        
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 30px;
+            border-top: 1px solid var(--color-line-divider);
+            padding-top: 20px;
+        }
+        
+        .btn-modal-action {
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: var(--font-body);
+            transition: var(--transition-quick);
+            border: none;
+        }
+        
+        .btn-modal-save {
+            background-color: var(--color-accent);
+            color: var(--color-bg-white);
+            box-shadow: 0 4px 10px var(--color-glow);
+        }
+        
+        .btn-modal-save:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 15px rgba(0, 123, 255, 0.3);
+        }
+        
+        .btn-modal-cancel {
+            background-color: var(--color-bg-lavender-tint);
+            color: var(--color-charcoal);
+            border: 1px solid var(--color-line-divider);
+        }
+        
+        .btn-modal-cancel:hover {
+            border-color: var(--color-gray-text);
+        }
+        
+        .no-items-placeholder {
+            grid-column: span 3;
+            text-align: center;
+            padding: 80px 20px;
+            background-color: rgba(0,0,0,0.01);
+            border: 2px dashed var(--color-line-divider);
+            border-radius: 20px;
+            color: var(--color-gray-text);
+        }
+        
+        .no-items-placeholder i {
+            font-size: 2.5rem;
+            color: var(--color-accent);
+            margin-bottom: 16px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body class="guidelines-page">
+
+    <!-- Background Gridlines (Matches main site signature design) -->
+    <div class="background-lines" aria-hidden="true">
+        <div class="line-col"></div>
+        <div class="line-col"></div>
+        <div class="line-col"></div>
+        <div class="line-col"></div>
+        <div class="line-col"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="site-header scrolled" id="site-header">
+        <div class="header-container">
+            <!-- Brand Logo matching her site style -->
+            <a href="index.html" class="brand-logo" id="logo-link">
+                <span class="logo-accent">It's Me</span> Shawntel!
+            </a>
+            
+            <!-- Mobile Menu Toggle Button -->
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Navigation Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <nav class="navbar" id="navbar">
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="portfolio.html" class="nav-link active">Portfolio</a></li>
+                    <li><a href="resume.html" class="nav-link">Resume</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact Me</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main style="padding-top: 40px;">
+        
+        <!-- Sleek Floating Admin Toolbar -->
+        <section class="admin-bar" id="admin-toolbar">
+            <div class="admin-bar-content">
+                <div class="admin-status">
+                    <div class="status-indicator"></div>
+                    <span>Admin Mode Active</span>
+                </div>
+                
+                <!-- Dynamic Interactive Accent Color Picker -->
+                <div class="admin-color-changer" style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.06); padding: 4px 12px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.12);">
+                    <label for="admin-color-picker" style="font-size: 0.72rem; font-weight: 700; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; margin-bottom: 0;">Accent Color:</label>
+                    <input type="color" id="admin-color-picker" value="#279CF5" style="border: none; border-radius: 50%; cursor: pointer; width: 22px; height: 22px; padding: 0; background: transparent; overflow: hidden; outline: none; display: block;" title="Choose Custom Accent Color">
+                </div>
+                
+                <!-- Coming Soon Toggle -->
+                <div class="admin-coming-soon-toggle" style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.06); padding: 4px 12px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.12);">
+                    <label for="admin-coming-soon-enabled" style="font-size: 0.72rem; font-weight: 700; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; margin-bottom: 0;">Coming Soon:</label>
+                    <input type="checkbox" id="admin-coming-soon-enabled" style="cursor: pointer;" title="Toggle Coming Soon Mode">
+                </div>
+
+                <!-- Popup Enable/Disable Toggle -->
+                <div class="admin-popup-toggle" style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.06); padding: 4px 12px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.12);">
+                    <label for="admin-popup-enabled" style="font-size: 0.72rem; font-weight: 700; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; margin-bottom: 0;">Enable Popup:</label>
+                    <input type="checkbox" id="admin-popup-enabled" style="cursor: pointer;" title="Toggle Crown Experience Popup">
+                </div>
+                
+                <!-- Dynamic Interactive Popup Destination URL Changer -->
+                <div class="admin-popup-url-changer" style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.06); padding: 4px 12px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.12);">
+                    <label for="admin-popup-url" style="font-size: 0.72rem; font-weight: 700; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; margin-bottom: 0;">Popup URL:</label>
+                    <input type="text" id="admin-popup-url" value="" placeholder="e.g. https://crown.shawntel.me" style="background: transparent; border: none; border-bottom: 1px dashed rgba(255,255,255,0.4); color: var(--color-bg-white); font-family: var(--font-body); font-size: 0.75rem; width: 190px; padding: 0 4px; outline: none; display: block;" title="Edit Popup Destination Link">
+                </div>
+                
+                <div class="admin-actions">
+                    <button class="btn-admin btn-admin-add" id="admin-add-btn">
+                        <i class="fa-solid fa-circle-plus"></i> Add New Item
+                    </button>
+                    <button class="btn-admin btn-admin-logout" id="admin-logout-btn">
+                        <i class="fa-solid fa-right-from-bracket"></i> Log Out
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Page Title Header -->
+        <section class="guidelines-hero-section" style="padding-bottom: 20px;" id="hero-header-node">
+            <div class="hero-bg-sparkles" aria-hidden="true"></div>
+            <div class="container text-center">
+                <div class="guidelines-hero-content">
+                    <div class="hero-badge animate-fade-in">
+                        <i class="fa-solid fa-crown gold-sparkle-icon"></i> Works &amp; Galleries
+                    </div>
+                    <h1 class="hero-title animate-slide-up">
+                        MY <span class="accent-text-gold">PORTFOLIO</span>
+                    </h1>
+                    <p class="guidelines-hero-subtitle animate-slide-up delay-1">
+                        Explore captures of my stage performances, crowning awards, singing, and art crafts.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Filter and Portfolio Grid Section -->
+        <section class="section-padding" style="padding-top: 40px;">
+            <div class="container">
+                
+                <!-- Category Filters -->
+                <div class="portfolio-filters scroll-reveal">
+                    <button class="filter-btn active" data-filter="all">All Works</button>
+                    <button class="filter-btn" data-filter="acting">Acting</button>
+                    <button class="filter-btn" data-filter="pageants">Pageants</button>
+                    <button class="filter-btn" data-filter="music">Music</button>
+                    <button class="filter-btn" data-filter="dance">Dance &amp; Art</button>
+                </div>
+                
+                <!-- Dynamic Dynamic Works Grid -->
+                <div class="portfolio-grid" id="portfolio-grid">
+                    <!-- Dynamic dynamic content injected by portfolio.js -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- Admin Dynamic Add/Edit Modal Box -->
+        <div class="admin-modal-overlay" id="admin-modal">
+            <div class="admin-modal-card">
+                <div class="modal-header">
+                    <h3 id="modal-title-text">Add New Portfolio Item</h3>
+                    <button class="btn-modal-close" id="modal-close-btn">&times;</button>
+                </div>
+                <form id="modal-form">
+                    <input type="hidden" id="modal-item-id">
+                    
+                    <div class="form-group" style="margin-bottom: 16px;">
+                        <label for="item-title">Item Title</label>
+                        <input type="text" id="item-title" placeholder="e.g. Crowning Stage Solo" required>
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 16px;">
+                        <label for="item-category">Category</label>
+                        <select id="item-category">
+                            <option value="acting">Acting</option>
+                            <option value="pageants">Pageants</option>
+                            <option value="music">Music</option>
+                            <option value="dance">Dance &amp; Art</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 16px;">
+                        <label for="item-image">Image File / URL</label>
+                        <input type="text" id="item-image" value="assets/shawntel-portrait.jpg" placeholder="assets/shawntel-portrait.jpg" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="item-desc">Description Details</label>
+                        <textarea id="item-desc" placeholder="Write details about the performance or achievement..." required></textarea>
+                    </div>
+                    
+                    <div class="modal-footer">
+                        <button type="button" class="btn-modal-action btn-modal-cancel" id="modal-cancel-btn">Cancel</button>
+                        <button type="submit" class="btn-modal-action btn-modal-save" id="modal-save-btn">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Site Footer -->
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <div class="footer-left">
+                <p class="contact-email">
+                    E: <a href="mailto:info@shawntel.me" id="email-link">info@shawntel.me</a>
+                </p>
+                <p class="copyright">
+                    Copyright 2026 – <a href="https://www.olife.digital" target="_blank" rel="noopener" class="olife-link">OLIFE DIGITAL</a> | <a href="https://crown.shawntel.me" class="olife-link" target="_blank" rel="noopener">The Crown Experience</a> | <a href="admin.html" class="olife-link" style="opacity: 0.45; margin-left: 6px;"><i class="fa-solid fa-lock"></i></a>
+                </p>
+            </div>
+            <div class="footer-right">
+                <span class="social-label">Follow Me</span>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/itsmeshawntel" target="_blank" rel="noopener" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://www.facebook.com/itsmeshawntel" target="_blank" rel="noopener" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@itsmeshawntel" target="_blank" rel="noopener" aria-label="YouTube">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Core toggle JS scripts -->
+    <script src="script.js"></script>
+    
+    <!-- Dedicated Portfolio Dynamic Data Script Controller -->
+    <script src="portfolio.js"></script>
+</body>
+</html>

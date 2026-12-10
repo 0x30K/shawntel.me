@@ -1,0 +1,106 @@
+{
+  "sections": {
+    "catalog": true,
+    "visuals": true,
+    "profile": true,
+    "dates": true,
+    "booking": true
+  },
+  "profile": {
+    "eyebrow": "// ARTIST PROFILE",
+    "title": "Shawntel Black",
+    "lead": "Actress, singer, dancer, and 2026 National American Miss Oklahoma Jr. Teen.",
+    "body": "Placeholder artist bio — edit anytime from the owner console. Shawntel brings stage presence, original music, and creative storytelling together across theatre, film, and live performance.",
+    "imprint": "IT'S ME, SHAWNTEL!",
+    "latestSingle": "SPECTACULAR (2026)",
+    "base": "OKLAHOMA",
+    "portraitSrc": "/assets/shawntel-portrait.jpg"
+  },
+  "socials": [
+    {
+      "label": "Instagram",
+      "handle": "ITSMESHAWNTEL",
+      "url": "https://www.instagram.com/itsmeshawntel"
+    },
+    {
+      "label": "YouTube",
+      "handle": "ITSMESHAWNTEL",
+      "url": "https://www.youtube.com/@itsmeshawntel"
+    },
+    {
+      "label": "NAM OK Jr. Teen",
+      "handle": "THENAMOKJRTEEN",
+      "url": "https://www.instagram.com/thenamokjrteen"
+    },
+    {
+      "label": "Spotify",
+      "handle": "SHAWNTEL BLACK",
+      "url": "#"
+    }
+  ],
+  "releases": [
+    {
+      "id": "spectacular",
+      "channel": "CH 01",
+      "title": "Spectacular (Placeholder)",
+      "type": "Single",
+      "year": "2026",
+      "duration": "03:12",
+      "clipStart": 0,
+      "clipDuration": 30,
+      "audioSrc": "",
+      "coverSrc": "/assets/placeholder1-widescreen.jpg",
+      "mobileCoverSrc": "/assets/placeholder1-vertical.jpg",
+      "accent": "#279CF5",
+      "credits": "Performed by Shawntel Black · Placeholder Track",
+      "description": "Placeholder release — upload the mastered audio and custom cover art from the owner console.",
+      "links": {
+        "spotify": "#",
+        "apple": "#",
+        "youtube": "#"
+      }
+    },
+    {
+      "id": "might-as-well",
+      "channel": "CH 02",
+      "title": "Might as Well (Placeholder)",
+      "type": "Single",
+      "year": "2026",
+      "duration": "02:58",
+      "clipStart": 0,
+      "clipDuration": 30,
+      "audioSrc": "",
+      "coverSrc": "/assets/placeholder2-widescreen.jpg",
+      "mobileCoverSrc": "/assets/placeholder2-vertical.jpg",
+      "accent": "#DFBA73",
+      "credits": "Performed by Shawntel Black · Placeholder Track",
+      "description": "Placeholder release — upload the mastered audio and custom cover art from the owner console.",
+      "links": {
+        "spotify": "#",
+        "apple": "#",
+        "youtube": "#"
+      }
+    },
+    {
+      "id": "make-a-little-space",
+      "channel": "CH 03",
+      "title": "Make a Little Space (Placeholder)",
+      "type": "Single · Acoustic",
+      "year": "2026",
+      "duration": "03:24",
+      "clipStart": 0,
+      "clipDuration": 30,
+      "audioSrc": "",
+      "coverSrc": "/assets/placeholder3-widescreen.jpg",
+      "mobileCoverSrc": "/assets/placeholder3-vertical.jpg",
+      "accent": "#c988e3",
+      "credits": "Performed by Shawntel Black · Placeholder Track",
+      "description": "Placeholder release — upload the mastered audio and custom cover art from the owner console.",
+      "links": {
+        "spotify": "#",
+        "apple": "#",
+        "youtube": "#"
+      }
+    }
+  ]
+}

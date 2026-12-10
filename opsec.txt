@@ -1,0 +1,9 @@
+Shawntel.me login
+
+
+login: admin
+pass: shawntel2026
+
+-------------
+supabase: 
+database pass: Shwlflx388!

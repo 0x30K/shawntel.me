@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me - It's Me Shawntel!</title>
+    
+    <!-- Coming Soon Mode Check -->
+    <script>
+        (function() {
+            var isComingSoonStr = localStorage.getItem('shawntel_coming_soon');
+            var isComingSoon = isComingSoonStr === null ? true : (isComingSoonStr === 'true');
+            var isAdmin = sessionStorage.getItem('shawntel_admin_logged_in') === 'true';
+            if (isComingSoon && !isAdmin) {
+                window.location.replace('coming-soon.html');
+            }
+        })();
+    </script>
+    <!-- Meta Descriptions for SEO -->
+    <meta name="description" content="Get in touch with Shawntel for pageantry, theater productions, vocal performances, commercial bookings, or creative collaborations.">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph for Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Contact Me - It's Me Shawntel!">
+    <meta property="og:description" content="Reach out to book Shawntel for media events, pageants, acting, or musical appearances.">
+    <meta property="og:url" content="https://www.shawntel.me/contact.html">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://www.shawntel.me/wp-content/uploads/2023/08/cropped-Shawntel-fav-32x32.png" sizes="32x32">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    
+    <!-- Theme CSS stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="guidelines-page">
+
+    <!-- Background Gridlines (Matches main site signature design) -->
+    <div class="background-lines" aria-hidden="true">
+        <div class="line-col"></div>
+        <div class="line-col"></div>
+        <div class="line-col"></div>
+        <div class="line-col"></div>
+        <div class="line-col"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="site-header scrolled" id="site-header">
+        <div class="header-container">
+            <!-- Brand Logo matching her site style -->
+            <a href="index.html" class="brand-logo" id="logo-link">
+                <span class="logo-accent">It's Me</span> Shawntel!
+            </a>
+            
+            <!-- Mobile Menu Toggle Button -->
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Navigation Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <nav class="navbar" id="navbar">
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+                    <li><a href="resume.html" class="nav-link">Resume</a></li>
+                    <li><a href="contact.html" class="nav-link active">Contact Me</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main style="padding-top: 40px;">
+        <!-- Page Title Header -->
+        <section class="guidelines-hero-section" style="padding-bottom: 20px;">
+            <div class="hero-bg-sparkles" aria-hidden="true"></div>
+            <div class="container text-center">
+                <div class="guidelines-hero-content">
+                    <div class="hero-badge animate-fade-in">
+                        <i class="fa-solid fa-crown gold-sparkle-icon"></i> Booking &amp; Inquiries
+                    </div>
+                    <h1 class="hero-title animate-slide-up">
+                        GET IN <span class="accent-text-gold">TOUCH</span>
+                    </h1>
+                    <p class="guidelines-hero-subtitle animate-slide-up delay-1">
+                        Have a theatrical role, pageant appearance, or booking request? Drop a message below.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form Section -->
+        <section class="section-padding" style="padding-top: 40px;">
+            <div class="container">
+                <div class="contact-section-grid">
+                    
+                    <!-- Left Column: Contact info & notes -->
+                    <div class="contact-info-block scroll-reveal">
+                        <div class="contact-card-glow" style="padding: 40px 30px;">
+                            <h3 style="font-family: var(--font-heading); font-size: 1.6rem; margin-bottom: 16px;">Booking Information</h3>
+                            <p style="font-size: 0.95rem; color: var(--color-gray-text); line-height: 1.65; margin-bottom: 30px;">
+                                For all business inquiries, pageant appearances, acting script reviews, vocal performance bookings, or modeling auditions, please get in touch. Shawntel's parental representatives will review and respond to valid inquiries as soon as possible.
+                            </p>
+                            
+                            <!-- Block 1 -->
+                            <div class="contact-info-item" style="margin-bottom: 24px;">
+                                <div class="contact-icon-wrapper">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4>Direct Email</h4>
+                                    <p><a href="mailto:info@shawntel.me">info@shawntel.me</a></p>
+                                </div>
+                            </div>
+                            
+                            <!-- Block 2 -->
+                            <div class="contact-info-item" style="margin-bottom: 24px;">
+                                <div class="contact-icon-wrapper">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <h4>Based In</h4>
+                                    <p>Oklahoma, United States</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Block 3 -->
+                            <div class="contact-info-item">
+                                <div class="contact-icon-wrapper">
+                                    <i class="fa-solid fa-share-nodes"></i>
+                                </div>
+                                <div>
+                                    <h4>Social Media</h4>
+                                    <p>Connect with me on Instagram or Facebook.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Column: Interactive AJAX Form -->
+                    <div class="contact-form-block scroll-reveal">
+                        <!-- Form Card Container -->
+                        <div class="contact-card-glow" id="contact-card">
+                            <form action="https://formsubmit.co/ajax/info@shawntel.me" method="POST" id="contact-booking-form">
+                                
+                                <!-- Honeypot anti-spam protection -->
+                                <input type="text" name="_honey" style="display:none">
+                                
+                                <!-- FormSubmit customization inputs -->
+                                <input type="hidden" name="_subject" value="New Inquiry/Booking Request from itsmeshawntel.me">
+                                <input type="hidden" name="_template" value="box">
+                                
+                                <div class="form-grid">
+                                    <!-- Full Name -->
+                                    <div class="form-group">
+                                        <label for="sender-name">Your Name</label>
+                                        <input type="text" name="Sender Name" id="sender-name" placeholder="e.g. Jane Doe" required>
+                                    </div>
+                                    
+                                    <!-- Email Address -->
+                                    <div class="form-group">
+                                        <label for="sender-email">Email Address</label>
+                                        <input type="email" name="Sender Email" id="sender-email" placeholder="e.g. name@example.com" required>
+                                    </div>
+                                    
+                                    <!-- Subject -->
+                                    <div class="form-group form-group-full">
+                                        <label for="sender-subject">Subject</label>
+                                        <input type="text" name="Subject" id="sender-subject" placeholder="What is this regarding?" required>
+                                    </div>
+                                    
+                                    <!-- Booking Category -->
+                                    <div class="form-group form-group-full">
+                                        <label for="booking-category">Inquiry Category</label>
+                                        <select name="Inquiry Category" id="booking-category">
+                                            <option value="Pageant Appearance">Pageant / Title Event Appearance</option>
+                                            <option value="Acting Role">Acting / Theater Production Audition</option>
+                                            <option value="Singing Performance">Vocal / Performance Booking</option>
+                                            <option value="General Inquiry" selected>General Inquiry or Greeting</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <!-- Message Body -->
+                                    <div class="form-group form-group-full">
+                                        <label for="sender-message">Message Details</label>
+                                        <textarea name="Message" id="sender-message" placeholder="Please write details of your project or request..." required></textarea>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-submit-container">
+                                    <button type="submit" class="btn-submit">
+                                        <span>Send Message</span> <i class="fa-solid fa-paper-plane"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <!-- Success Glassmorphic Card (Initially hidden) -->
+                        <div class="contact-card-glow form-success-box" id="success-booking-box" style="padding: 60px 40px;">
+                            <div class="success-icon animate-fade-in">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <h4 class="animate-slide-up">Message Dispatched!</h4>
+                            <p class="paragraph-lead animate-slide-up delay-1" style="max-width: 440px; margin: 0 auto 30px auto; font-size: 0.95rem; color: var(--color-gray-text); line-height: 1.6;">
+                                Thank you for reaching out. Your message has been successfully recorded and sent to Shawntel's parental representatives. We will review your request and follow up shortly.
+                            </p>
+                            <button type="button" class="btn btn-secondary animate-slide-up delay-2" id="success-reset-btn" style="box-shadow: 0 4px 10px rgba(0,0,0,0.02);">
+                                <i class="fa-solid fa-rotate-left"></i> Send Another Message
+                            </button>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Site Footer -->
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <div class="footer-left">
+                <p class="contact-email">
+                    E: <a href="mailto:info@shawntel.me" id="email-link">info@shawntel.me</a>
+                </p>
+                <p class="copyright">
+                    Copyright 2026 – <a href="https://www.olife.digital" target="_blank" rel="noopener" class="olife-link">OLIFE DIGITAL</a> | <a href="https://crown.shawntel.me" class="olife-link" target="_blank" rel="noopener">The Crown Experience</a>
+                </p>
+            </div>
+            <div class="footer-right">
+                <span class="social-label">Follow Me</span>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/itsmeshawntel" target="_blank" rel="noopener" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://www.facebook.com/itsmeshawntel" target="_blank" rel="noopener" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@itsmeshawntel" target="_blank" rel="noopener" aria-label="YouTube">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Core Javascript Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
