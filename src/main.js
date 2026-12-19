@@ -23,21 +23,52 @@ gsap.ticker.add((time) => lenis.raf(time * 1000));
 gsap.ticker.lagSmoothing(0);
 
 // 2. Hero Slideshow + Particles (Preserved from Shawntel's original hero)
-(function initHeroSlideshow() {
-  const slides = document.querySelectorAll('#slideshow .slide');
+let slideshowTimer = null;
+let slideshowInitTimer = null;
+
+function applySlideshow(config) {
+  const container = document.getElementById('slideshow');
+  if (!container) return;
+
+  const fadeMs = Math.min(10000, Math.max(200, Number(config?.fadeDurationMs) || 2000));
+  const intervalMs = Math.min(30000, Math.max(1000, Number(config?.intervalMs) || 5000));
+  container.style.setProperty('--slide-fade', `${fadeMs}ms`);
+
+  if (Array.isArray(config?.slides) && config.slides.length) {
+    const validSlides = config.slides.filter((s) => (s?.desktopSrc || s?.mobileSrc));
+    if (validSlides.length) {
+      container.innerHTML = validSlides
+        .map((s) => {
+          const desktop = String(s.desktopSrc || s.mobileSrc || '').replaceAll("'", "\\'");
+          const mobile = String(s.mobileSrc || s.desktopSrc || '').replaceAll("'", "\\'");
+          return `<div class="slide" style="--bg-desktop: url('${desktop}'); --bg-mobile: url('${mobile}');"></div>`;
+        })
+        .join('');
+    }
+  }
+
+  const slides = container.querySelectorAll('.slide');
   if (!slides.length) return;
+
+  if (slideshowTimer) clearInterval(slideshowTimer);
+  if (slideshowInitTimer) clearTimeout(slideshowInitTimer);
+
   let currentSlide = 0;
+  slides.forEach((s) => s.classList.remove('active'));
+  slideshowInitTimer = setTimeout(() => {
+    slides[currentSlide]?.classList.add('active');
+  }, 60);
 
-  setTimeout(() => {
-    slides[currentSlide].classList.add('active');
-  }, 100);
+  if (slides.length > 1) {
+    slideshowTimer = setInterval(() => {
+      slides[currentSlide]?.classList.remove('active');
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide]?.classList.add('active');
+    }, intervalMs);
+  }
+}
 
-  setInterval(() => {
-    slides[currentSlide].classList.remove('active');
-    currentSlide = (currentSlide + 1) % slides.length;
-    slides[currentSlide].classList.add('active');
-  }, 5000);
-})();
+applySlideshow();
 
 (function initHeroParticles() {
   const canvas = document.getElementById('particles-canvas');
@@ -449,11 +480,14 @@ if (supabase) {
 
   supabase
     .from('site_content')
-    .select('socials, releases, sections, profile')
+    .select('*')
     .eq('id', 'main')
     .maybeSingle()
     .then(({ data }) => {
       if (data) {
+        if (data.slideshow && typeof data.slideshow === 'object') {
+          applySlideshow(data.slideshow);
+        }
         if (data.sections && typeof data.sections === 'object') {
           applySections(data.sections);
           try {

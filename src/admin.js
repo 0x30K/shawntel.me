@@ -11,6 +11,11 @@ const socialsEditor = document.getElementById('socials-editor');
 const releasesEditor = document.getElementById('releases-editor');
 const sectionsEditor = document.getElementById('sections-editor');
 const profileEditor = document.getElementById('profile-editor');
+const slideshowTimingEl = document.getElementById('slideshow-timing');
+const slideshowEditor = document.getElementById('slideshow-editor');
+const unlockSpeedModal = document.getElementById('unlock-speed-modal');
+const unlockSpeedCancel = document.getElementById('unlock-speed-cancel');
+const unlockSpeedConfirm = document.getElementById('unlock-speed-confirm');
 const saveBtn = document.getElementById('btn-save');
 const saveStatus = document.getElementById('save-status');
 
@@ -25,9 +30,111 @@ const SECTION_LABELS = [
 let state = {
   sections: { ...defaults.sections },
   profile: { ...defaults.profile },
+  slideshow: {
+    fadeDurationMs: defaults.slideshow.fadeDurationMs,
+    intervalMs: defaults.slideshow.intervalMs,
+    slides: defaults.slideshow.slides.map((s) => ({ ...s })),
+  },
   socials: [...defaults.socials],
   releases: [...defaults.releases],
 };
+
+let slideSpeedUnlocked = false;
+
+function renderSlideshowTiming() {
+  if (!slideshowTimingEl) return;
+  const fadeSec = ((Number(state.slideshow?.fadeDurationMs) || 2000) / 1000).toFixed(1);
+  const intervalSec = ((Number(state.slideshow?.intervalMs) || 5000) / 1000).toFixed(1);
+  slideshowTimingEl.classList.toggle('is-unlocked', slideSpeedUnlocked);
+  slideshowTimingEl.innerHTML = `
+    <div class="timing-head">
+      <div>
+        <div class="lock-badge">${slideSpeedUnlocked ? '● UNLOCKED — EDITING ENABLED' : 'LOCKED — SLIDE SPEED PROTECTED'}</div>
+        <p class="muted" style="margin: 4px 0 0; font-size: 11px;">
+          ${slideSpeedUnlocked ? 'Adjust fade speed and slide duration below, then click Save & Publish.' : 'Unlock and confirm to change fade speed or slide display time.'}
+        </p>
+      </div>
+      <button type="button" class="btn btn--sm ${slideSpeedUnlocked ? 'btn--primary' : ''}" id="btn-toggle-speed-lock">
+        ${slideSpeedUnlocked ? 'LOCK SPEED' : 'UNLOCK SPEED'}
+      </button>
+    </div>
+    <div class="grid-2">
+      <div class="field" style="margin-bottom: 0;">
+        <label>Fade Speed (seconds)</label>
+        <input
+          type="number"
+          min="0.2"
+          max="10"
+          step="0.1"
+          data-ss-field="fadeSec"
+          value="${escapeAttr(fadeSec)}"
+          ${slideSpeedUnlocked ? '' : 'disabled'}
+        />
+      </div>
+      <div class="field" style="margin-bottom: 0;">
+        <label>Slide Display Time (seconds)</label>
+        <input
+          type="number"
+          min="1"
+          max="30"
+          step="0.5"
+          data-ss-field="intervalSec"
+          value="${escapeAttr(intervalSec)}"
+          ${slideSpeedUnlocked ? '' : 'disabled'}
+        />
+      </div>
+    </div>
+  `;
+}
+
+function renderSlideshow() {
+  if (!slideshowEditor) return;
+  const slides = state.slideshow?.slides || [];
+  if (!slides.length) {
+    slideshowEditor.innerHTML = `<p class="muted" style="margin: 0;">No slides yet. Click <strong>+ ADD SLIDE</strong> to add one.</p>`;
+    return;
+  }
+  slideshowEditor.innerHTML = slides
+    .map(
+      (s, i) => `
+    <div class="item-card" data-slide-idx="${i}">
+      <div class="item-top">
+        <span>SLIDE #${i + 1}</span>
+        <div class="bar-actions">
+          <button type="button" class="btn btn--sm" data-move-slide-up="${i}" ${i === 0 ? 'disabled' : ''}>↑</button>
+          <button type="button" class="btn btn--sm" data-move-slide-down="${i}" ${i === slides.length - 1 ? 'disabled' : ''}>↓</button>
+          <button type="button" class="btn btn--danger" data-del-slide="${i}">REMOVE</button>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field" style="margin-bottom: 0;">
+          <label>Desktop Image (16:9)</label>
+          <div class="cover-row">
+            <img class="slide-thumb-wide" src="${escapeAttr(s.desktopSrc)}" alt="" />
+            <input data-slide-field="desktopSrc" value="${escapeAttr(s.desktopSrc)}" placeholder="https://... or /assets/..." />
+            <label class="btn btn--sm">
+              UPLOAD
+              <input type="file" accept="image/*" data-upload-slide-desktop="${i}" hidden />
+            </label>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom: 0;">
+          <label>Mobile Image (9:16)</label>
+          <div class="cover-row">
+            <img class="slide-thumb-tall" src="${escapeAttr(s.mobileSrc)}" alt="" />
+            <input data-slide-field="mobileSrc" value="${escapeAttr(s.mobileSrc)}" placeholder="https://... or /assets/..." />
+            <label class="btn btn--sm">
+              UPLOAD
+              <input type="file" accept="image/*" data-upload-slide-mobile="${i}" hidden />
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  `
+    )
+    .join('');
+}
 
 function renderProfile() {
   if (!profileEditor) return;
@@ -270,6 +377,26 @@ function syncFromDom() {
     };
   }
 
+  if (slideshowTimingEl) {
+    const fadeInput = slideshowTimingEl.querySelector('[data-ss-field="fadeSec"]');
+    const intervalInput = slideshowTimingEl.querySelector('[data-ss-field="intervalSec"]');
+    const fadeSec = Number(fadeInput?.value);
+    const intervalSec = Number(intervalInput?.value);
+    if (Number.isFinite(fadeSec) && fadeSec > 0) {
+      state.slideshow.fadeDurationMs = Math.round(Math.min(10000, Math.max(200, fadeSec * 1000)));
+    }
+    if (Number.isFinite(intervalSec) && intervalSec > 0) {
+      state.slideshow.intervalMs = Math.round(Math.min(30000, Math.max(1000, intervalSec * 1000)));
+    }
+  }
+
+  if (slideshowEditor) {
+    state.slideshow.slides = [...slideshowEditor.querySelectorAll('[data-slide-idx]')].map((card) => ({
+      desktopSrc: card.querySelector('[data-slide-field="desktopSrc"]').value.trim(),
+      mobileSrc: card.querySelector('[data-slide-field="mobileSrc"]').value.trim(),
+    }));
+  }
+
   state.socials = [...socialsEditor.querySelectorAll('[data-social-idx]')].map((card) => ({
     label: card.querySelector('[data-s-field="label"]').value,
     handle: card.querySelector('[data-s-field="handle"]').value,
@@ -307,7 +434,7 @@ async function loadData() {
   if (!supabase) return;
   const { data, error } = await supabase
     .from('site_content')
-    .select('socials, releases, sections, profile')
+    .select('*')
     .eq('id', 'main')
     .maybeSingle();
 
@@ -318,14 +445,145 @@ async function loadData() {
     if (data.profile && typeof data.profile === 'object') {
       state.profile = { ...defaults.profile, ...data.profile };
     }
+    if (data.slideshow && typeof data.slideshow === 'object') {
+      state.slideshow = {
+        fadeDurationMs: Number(data.slideshow.fadeDurationMs) || defaults.slideshow.fadeDurationMs,
+        intervalMs: Number(data.slideshow.intervalMs) || defaults.slideshow.intervalMs,
+        slides: Array.isArray(data.slideshow.slides)
+          ? data.slideshow.slides.map((s) => ({ ...s }))
+          : defaults.slideshow.slides.map((s) => ({ ...s })),
+      };
+    }
     if (Array.isArray(data.socials) && data.socials.length) state.socials = data.socials;
     if (Array.isArray(data.releases) && data.releases.length) state.releases = data.releases;
   }
+  slideSpeedUnlocked = false;
   renderSections();
+  renderSlideshowTiming();
+  renderSlideshow();
   renderProfile();
   renderSocials();
   renderReleases();
 }
+
+slideshowTimingEl?.addEventListener('click', (e) => {
+  const toggleBtn = e.target.closest('#btn-toggle-speed-lock');
+  if (!toggleBtn) return;
+  if (slideSpeedUnlocked) {
+    syncFromDom();
+    slideSpeedUnlocked = false;
+    renderSlideshowTiming();
+  } else {
+    unlockSpeedModal?.classList.remove('hidden');
+  }
+});
+
+unlockSpeedCancel?.addEventListener('click', () => {
+  unlockSpeedModal?.classList.add('hidden');
+});
+
+unlockSpeedConfirm?.addEventListener('click', () => {
+  unlockSpeedModal?.classList.add('hidden');
+  syncFromDom();
+  slideSpeedUnlocked = true;
+  renderSlideshowTiming();
+  slideshowTimingEl?.querySelector('[data-ss-field="fadeSec"]')?.focus();
+});
+
+unlockSpeedModal?.addEventListener('click', (e) => {
+  if (e.target === unlockSpeedModal) unlockSpeedModal.classList.add('hidden');
+});
+
+document.getElementById('btn-add-slide')?.addEventListener('click', () => {
+  syncFromDom();
+  state.slideshow.slides.push({
+    desktopSrc: '/assets/placeholder1-widescreen.jpg',
+    mobileSrc: '/assets/placeholder1-vertical.jpg',
+  });
+  renderSlideshow();
+});
+
+slideshowEditor?.addEventListener('click', (e) => {
+  const delBtn = e.target.closest('[data-del-slide]');
+  if (delBtn) {
+    syncFromDom();
+    state.slideshow.slides.splice(Number(delBtn.getAttribute('data-del-slide')), 1);
+    renderSlideshow();
+    return;
+  }
+
+  const upBtn = e.target.closest('[data-move-slide-up]');
+  if (upBtn) {
+    const idx = Number(upBtn.getAttribute('data-move-slide-up'));
+    if (idx > 0) {
+      syncFromDom();
+      const [item] = state.slideshow.slides.splice(idx, 1);
+      state.slideshow.slides.splice(idx - 1, 0, item);
+      renderSlideshow();
+    }
+    return;
+  }
+
+  const downBtn = e.target.closest('[data-move-slide-down]');
+  if (downBtn) {
+    const idx = Number(downBtn.getAttribute('data-move-slide-down'));
+    syncFromDom();
+    if (idx < state.slideshow.slides.length - 1) {
+      const [item] = state.slideshow.slides.splice(idx, 1);
+      state.slideshow.slides.splice(idx + 1, 0, item);
+      renderSlideshow();
+    }
+  }
+});
+
+slideshowEditor?.addEventListener('change', async (e) => {
+  const desktopInput = e.target.closest('[data-upload-slide-desktop]');
+  const mobileInput = e.target.closest('[data-upload-slide-mobile]');
+  const input = desktopInput || mobileInput;
+  if (!input || !supabase) return;
+
+  const file = input.files?.[0];
+  input.value = '';
+  if (!file) return;
+
+  const isDesktop = Boolean(desktopInput);
+  const idx = Number(input.getAttribute(isDesktop ? 'data-upload-slide-desktop' : 'data-upload-slide-mobile'));
+  const croppedBlob = await openImageCropper(file, {
+    aspect: isDesktop ? 16 / 9 : 9 / 16,
+    outputWidth: isDesktop ? 1600 : 900,
+    title: isDesktop ? 'Crop Desktop Slide (16:9)' : 'Crop Mobile Slide (9:16)',
+  });
+  if (!croppedBlob) return;
+
+  const card = input.closest('[data-slide-idx]');
+  const field = isDesktop ? 'desktopSrc' : 'mobileSrc';
+  const urlInput = card?.querySelector(`[data-slide-field="${field}"]`);
+  const thumb = card?.querySelector(isDesktop ? '.slide-thumb-wide' : '.slide-thumb-tall');
+
+  saveStatus.className = 'status-msg';
+  saveStatus.textContent = `Uploading cropped ${isDesktop ? 'desktop' : 'mobile'} slide...`;
+
+  const safeName = `slide-${isDesktop ? 'desktop' : 'mobile'}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}.jpg`;
+  const { error } = await supabase.storage.from('covers').upload(safeName, croppedBlob, {
+    upsert: false,
+    contentType: 'image/jpeg',
+  });
+
+  if (error) {
+    saveStatus.className = 'status-msg err';
+    saveStatus.textContent = `Slide upload failed: ${error.message}`;
+    return;
+  }
+
+  const { data } = supabase.storage.from('covers').getPublicUrl(safeName);
+  if (data?.publicUrl) {
+    if (urlInput) urlInput.value = data.publicUrl;
+    if (thumb) thumb.src = data.publicUrl;
+    if (state.slideshow.slides[idx]) state.slideshow.slides[idx][field] = data.publicUrl;
+    saveStatus.className = 'status-msg ok';
+    saveStatus.textContent = 'Slide uploaded! Click "SAVE & PUBLISH CHANGES" to apply.';
+  }
+});
 
 socialsEditor.addEventListener('click', (e) => {
   const btn = e.target.closest('[data-del-social]');
@@ -600,6 +858,7 @@ saveBtn.addEventListener('click', async () => {
     id: 'main',
     sections: state.sections,
     profile: state.profile,
+    slideshow: state.slideshow,
     socials: state.socials,
     releases: state.releases,
     updated_at: new Date().toISOString(),
@@ -607,8 +866,12 @@ saveBtn.addEventListener('click', async () => {
 
   if (error) {
     saveStatus.className = 'status-msg err';
-    saveStatus.textContent = error.message;
+    saveStatus.textContent = error.message.includes('slideshow')
+      ? `${error.message} — Re-run supabase/schema.sql in your Supabase SQL Editor to add the slideshow column.`
+      : error.message;
   } else {
+    slideSpeedUnlocked = false;
+    renderSlideshowTiming();
     saveStatus.className = 'status-msg ok';
     saveStatus.textContent = 'Saved to Supabase! Live site updated.';
   }

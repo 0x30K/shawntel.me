@@ -14,6 +14,9 @@ alter table public.site_content
 alter table public.site_content
   add column if not exists profile jsonb not null default '{"eyebrow":"// ARTIST PROFILE","title":"Shawntel Black","lead":"Actress, singer, dancer, and 2026 National American Miss Oklahoma Jr. Teen.","body":"Placeholder artist bio — update anytime from the owner console. Shawntel brings stage presence, original music, and creative storytelling together across theatre, film, and live performance.","imprint":"IT\u0027S ME, SHAWNTEL!","latestSingle":"SPECTACULAR (2026)","base":"OKLAHOMA","portraitSrc":"/assets/shawntel-portrait.jpg"}'::jsonb;
 
+alter table public.site_content
+  add column if not exists slideshow jsonb not null default '{"fadeDurationMs":2000,"intervalMs":5000,"slides":[{"desktopSrc":"/assets/placeholder1-widescreen.jpg","mobileSrc":"/assets/placeholder1-vertical.jpg"},{"desktopSrc":"/assets/placeholder2-widescreen.jpg","mobileSrc":"/assets/placeholder2-vertical.jpg"},{"desktopSrc":"/assets/placeholder3-widescreen.jpg","mobileSrc":"/assets/placeholder3-vertical.jpg"},{"desktopSrc":"/assets/placeholder4-widescreen.jpg","mobileSrc":"/assets/placeholder4-vertical.jpg"},{"desktopSrc":"/assets/placeholder5-widescreen.jpg","mobileSrc":"/assets/placeholder5-vertical.jpg"},{"desktopSrc":"/assets/placeholder6-widescreen.jpg","mobileSrc":"/assets/placeholder6-vertical.jpg"},{"desktopSrc":"/assets/placeholder7-widescreen.jpg","mobileSrc":"/assets/placeholder7-vertical.jpg"},{"desktopSrc":"/assets/placeholder8-widescreen.jpg","mobileSrc":"/assets/placeholder8-vertical.jpg"},{"desktopSrc":"/assets/placeholder9-widescreen.jpg","mobileSrc":"/assets/placeholder9-vertical.jpg"},{"desktopSrc":"/assets/placeholder10-widescreen.jpg","mobileSrc":"/assets/placeholder10-vertical.jpg"}]}'::jsonb;
+
 alter table public.site_content enable row level security;
 
 -- Public visitors can read the catalog, sections, profile, and social links

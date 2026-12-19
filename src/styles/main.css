@@ -345,7 +345,7 @@ button {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 2s ease-in-out;
+  transition: opacity var(--slide-fade, 2s) ease-in-out;
   background-size: cover;
   background-position: center;
   background-image: var(--bg-desktop);

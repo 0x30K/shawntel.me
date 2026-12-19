@@ -16,6 +16,22 @@
     "base": "OKLAHOMA",
     "portraitSrc": "/assets/shawntel-portrait.jpg"
   },
+  "slideshow": {
+    "fadeDurationMs": 2000,
+    "intervalMs": 5000,
+    "slides": [
+      { "desktopSrc": "/assets/placeholder1-widescreen.jpg", "mobileSrc": "/assets/placeholder1-vertical.jpg" },
+      { "desktopSrc": "/assets/placeholder2-widescreen.jpg", "mobileSrc": "/assets/placeholder2-vertical.jpg" },
+      { "desktopSrc": "/assets/placeholder3-widescreen.jpg", "mobileSrc": "/assets/placeholder3-vertical.jpg" },
+      { "desktopSrc": "/assets/placeholder4-widescreen.jpg", "mobileSrc": "/assets/placeholder4-vertical.jpg" },
+      { "desktopSrc": "/assets/placeholder5-widescreen.jpg", "mobileSrc": "/assets/placeholder5-vertical.jpg" },
+      { "desktopSrc": "/assets/placeholder6-widescreen.jpg", "mobileSrc": "/assets/placeholder6-vertical.jpg" },
+      { "desktopSrc": "/assets/placeholder7-widescreen.jpg", "mobileSrc": "/assets/placeholder7-vertical.jpg" },
+      { "desktopSrc": "/assets/placeholder8-widescreen.jpg", "mobileSrc": "/assets/placeholder8-vertical.jpg" },
+      { "desktopSrc": "/assets/placeholder9-widescreen.jpg", "mobileSrc": "/assets/placeholder9-vertical.jpg" },
+      { "desktopSrc": "/assets/placeholder10-widescreen.jpg", "mobileSrc": "/assets/placeholder10-vertical.jpg" }
+    ]
+  },
   "socials": [
     {
       "label": "Instagram",

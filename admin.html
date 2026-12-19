@@ -210,6 +210,57 @@
         color: var(--ink-dim);
       }
       .crop-zoom-row input { flex: 1; accent-color: var(--accent); }
+      .timing-card {
+        padding: 16px;
+        border-radius: 12px;
+        border: 1px dashed var(--border);
+        background: var(--soft);
+        margin-bottom: 18px;
+      }
+      .timing-card.is-unlocked {
+        border-style: solid;
+        border-color: var(--accent);
+        background: var(--bg);
+      }
+      .timing-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .lock-badge {
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        color: var(--ink-dim);
+        text-transform: uppercase;
+      }
+      .timing-card.is-unlocked .lock-badge {
+        color: var(--accent);
+      }
+      .field input:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+      .slide-thumb-wide {
+        width: 56px;
+        height: 36px;
+        border-radius: 6px;
+        object-fit: cover;
+        border: 1px solid var(--border);
+        background: var(--soft);
+        flex-shrink: 0;
+      }
+      .slide-thumb-tall {
+        width: 28px;
+        height: 44px;
+        border-radius: 6px;
+        object-fit: cover;
+        border: 1px solid var(--border);
+        background: var(--soft);
+        flex-shrink: 0;
+      }
     </style>
   </head>
   <body>
@@ -249,6 +300,15 @@
             <h2>Visible Page Sections</h2>
           </div>
           <div id="sections-editor" class="toggle-grid"></div>
+        </div>
+
+        <div class="section-box">
+          <div class="section-head">
+            <h2>Hero Slideshow</h2>
+            <button id="btn-add-slide" class="btn">+ ADD SLIDE</button>
+          </div>
+          <div id="slideshow-timing" class="timing-card"></div>
+          <div id="slideshow-editor"></div>
         </div>
 
         <div class="section-box">
@@ -294,6 +354,18 @@
         <div class="bar-actions" style="width: 100%; justify-content: flex-end;">
           <button type="button" id="crop-cancel" class="btn">CANCEL</button>
           <button type="button" id="crop-apply" class="btn btn--primary">CROP &amp; UPLOAD</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirm Unlock Slide Speed Modal -->
+    <div id="unlock-speed-modal" class="crop-modal hidden" role="dialog" aria-modal="true" aria-labelledby="unlock-speed-title">
+      <div class="crop-panel" style="align-items: stretch;">
+        <h2 id="unlock-speed-title" style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 26px; font-weight: 500; text-align: center;">Unlock Slide Speed?</h2>
+        <p class="muted" style="margin: 0; text-align: center;">Changing the fade speed or slide duration affects how the hero slideshow transitions for all visitors. Confirm you want to unlock these settings.</p>
+        <div class="bar-actions" style="width: 100%; justify-content: flex-end;">
+          <button type="button" id="unlock-speed-cancel" class="btn">CANCEL</button>
+          <button type="button" id="unlock-speed-confirm" class="btn btn--primary">CONFIRM &amp; UNLOCK</button>
         </div>
       </div>
     </div>
