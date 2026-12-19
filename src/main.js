@@ -294,7 +294,6 @@ function renderCatalog(releases) {
       <div class="release-card__media">
         <img src="${rel.coverSrc}" alt="${rel.title}" loading="lazy" />
         <div class="release-card__scanlines"></div>
-        <span class="release-card__channel">${rel.channel || `CH 0${idx + 1}`}</span>
       </div>
       <div class="release-card__body">
         <div class="release-card__top">

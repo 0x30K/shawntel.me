@@ -645,20 +645,6 @@ button {
   opacity: 0.65;
 }
 
-.release-card__channel {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  color: var(--ink);
-}
-
 .release-card__body {
   padding: 20px;
 }
@@ -964,6 +950,16 @@ button {
   font-size: 11px;
   letter-spacing: 0.14em;
   color: var(--ink-dim);
+}
+
+.footer__inner a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.footer__inner a:hover {
+  color: var(--accent);
 }
 
 /* --- Quick View Modal --- */

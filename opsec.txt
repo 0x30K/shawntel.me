@@ -1,4 +1,4 @@
-Shawntel.me login
+Shawntel.me login - old probably for wordpress?
 
 
 login: admin
@@ -7,3 +7,5 @@ pass: shawntel2026
 -------------
 supabase: 
 database pass: Shwlflx388!
+
+------------
