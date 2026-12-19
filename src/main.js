@@ -148,7 +148,7 @@ function renderSocials(socials) {
     .map((s) => {
       const key = (s.label || '').trim().toLowerCase();
       return `
-      <a class="social-item social-item--collapsible" data-platform="${key}" href="${s.url}" ${s.url.startsWith('http') ? 'target="_blank" rel="noreferrer"' : ''} data-cursor="OPEN">
+      <a class="social-item social-item--collapsible" data-platform="${key}" href="${s.url}" aria-label="${s.label} — ${s.handle}" ${s.url.startsWith('http') ? 'target="_blank" rel="noreferrer"' : ''} data-cursor="OPEN">
         ${iconMap[key] || iconMap.default}
         <div class="social-item__text">
           <span class="social-item__label">${s.label}</span>

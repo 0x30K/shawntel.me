@@ -454,6 +454,40 @@ button {
   transform: translateY(-2px);
 }
 
+.social-item--collapsible {
+  height: 44px;
+  min-width: 44px;
+  padding: 0 13px;
+  gap: 0;
+  justify-content: center;
+  overflow: hidden;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease, padding 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.social-item--collapsible .social-item__text {
+  max-width: 0;
+  opacity: 0;
+  margin-left: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, margin-left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.social-item--collapsible:hover,
+.social-item--collapsible:focus-visible {
+  padding: 0 18px 0 13px;
+  background: rgba(255, 255, 255, 0.24);
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.social-item--collapsible:hover .social-item__text,
+.social-item--collapsible:focus-visible .social-item__text {
+  max-width: 220px;
+  opacity: 1;
+  margin-left: 10px;
+}
+
 .social-item__icon {
   width: 16px;
   height: 16px;
