@@ -622,13 +622,22 @@ button {
 }
 
 /* --- 01 // Catalog Grid --- */
+.catalog .section__header {
+  justify-content: center;
+  text-align: center;
+}
+
 .catalog__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 26px;
 }
 
 .release-card {
+  width: 100%;
+  max-width: 360px;
+  flex: 1 1 290px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
