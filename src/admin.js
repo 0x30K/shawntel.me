@@ -20,7 +20,7 @@ const saveBtn = document.getElementById('btn-save');
 const saveStatus = document.getElementById('save-status');
 
 const SECTION_LABELS = [
-  { key: 'catalog', label: 'Selected Music' },
+  { key: 'catalog', label: "Shawntel's Music" },
   { key: 'visuals', label: 'Visual Gallery' },
   { key: 'profile', label: 'Artist Profile' },
   { key: 'dates', label: 'Upcoming Appearances' },
